@@ -1,0 +1,43 @@
+local Lighting = game:GetService("Lighting")
+Lighting.TimeOfDay = "18:00:00"
+Lighting.FogColor = Color3.fromRGB(128, 0, 0)
+Lighting.FogEnd = 1000
+Lighting.Ambient = Color3.fromRGB(77, 0, 0)
+
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+repeat wait() character = player.Character until character and character:FindFirstChild("HumanoidRootPart") and character:FindFirstChild("Head")
+local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
+local head = character:WaitForChild("Head")
+
+for _, acc in pairs(character:GetChildren()) do
+    if acc:IsA("Accessory") or acc:IsA("Hat") then
+        acc:Destroy()
+    end
+end
+
+local face = head:FindFirstChild("face")
+if face then
+    face:Destroy()
+end
+
+for _, part in pairs(character:GetChildren()) do
+    if part:IsA("BasePart") then
+        part.BrickColor = BrickColor.new("Really black")
+        part.Material = Enum.Material.SmoothPlastic
+        part.Transparency = 0
+    end
+end
+
+local tremorMagnitude = 0.5
+local tremorSpeed = 0.02
+
+spawn(function()
+    while humanoidRootPart and humanoidRootPart.Parent do
+        local offsetX = (math.random() - 0.5) * 2 * tremorMagnitude
+        local offsetY = (math.random() - 0.5) * 2 * tremorMagnitude
+        local offsetZ = (math.random() - 0.5) * 2 * tremorMagnitude
+        humanoidRootPart.CFrame = humanoidRootPart.CFrame * CFrame.new(offsetX, offsetY, offsetZ)
+        wait(tremorSpeed)
+    end
+end)
